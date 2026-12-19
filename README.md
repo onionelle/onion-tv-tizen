@@ -10,6 +10,45 @@ Samsung Tizen 6.0 电视端影视应用的开发文档入口。目标设备为 `
 - [电视打包与安装](docs/tv-deployment.md)：恢复本机签名脚本、生成 WGT、通过 SDB 安装并核对文件。
 - [tools 工具使用说明](tools/README.md)：启动桌面预览和电视转发、导出本地数据、打包应用。
 
+## 界面截图
+
+以下为电视实机界面照片，已裁切至电视画面并移除照片定位等拍摄元数据。点击标题可展开查看。
+
+<details>
+<summary>首页</summary>
+<img src="docs/screenshots/home.jpg" alt="洋葱影院首页" width="100%">
+</details>
+
+<details>
+<summary>切换观看片源与检测结果</summary>
+<img src="docs/screenshots/source-check.jpg" alt="切换观看片源与检测结果" width="100%">
+</details>
+
+<details>
+<summary>播放页与选集</summary>
+<img src="docs/screenshots/episode-picker.jpg" alt="播放页选集" width="100%">
+</details>
+
+<details>
+<summary>设置：片源管理</summary>
+<img src="docs/screenshots/settings-sources.jpg" alt="片源管理设置" width="100%">
+</details>
+
+<details>
+<summary>设置：外观、转发与加密版块</summary>
+<img src="docs/screenshots/settings.jpg" alt="外观、转发与加密版块设置" width="100%">
+</details>
+
+<details>
+<summary>播放器画面</summary>
+<img src="docs/screenshots/player.jpg" alt="播放器画面" width="100%">
+</details>
+
+<details>
+<summary>观看历史</summary>
+<img src="docs/screenshots/history.jpg" alt="观看历史与续播信息" width="100%">
+</details>
+
 ## 当前状态
 
 - 目标运行时：Samsung Tizen 6.0 TV Web App。

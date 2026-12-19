@@ -17,6 +17,7 @@
   var LIBRARY_PAGE_SIZE = 40;
   var WATCH_HISTORY_LIMIT = 50;
   var PLAYBACK_PROGRESS_LIMIT = 50;
+  var webDeployment = !window.tizen && new URLSearchParams(window.location.search).get('web') === '1';
   var libraryCache = {};
   var HOME_KEY = 'mytv.home.v1';
   var ADULT_PASSWORD = '65535';
@@ -52,7 +53,7 @@
   function fitCanvasToViewport() {
     var canvas = $('#tv-canvas');
     if (!canvas) return;
-    var pcPreview = !window.tizen && new URLSearchParams(window.location.search).get('pc') === '1';
+    var pcPreview = !window.tizen && (webDeployment || new URLSearchParams(window.location.search).get('pc') === '1');
     canvas.classList.toggle('pc-preview', pcPreview);
     if (pcPreview) {
       canvas.style.left = '0';
@@ -1180,9 +1181,13 @@
       if (outerSignal.aborted) controller.abort();
       else outerSignal.addEventListener('abort', abortFromOuter);
     }
+    var requestCredentials = 'omit';
+    try {
+      if (new URL(url, location.href).origin === location.origin) requestCredentials = 'same-origin';
+    } catch (error) { /* Keep credentials omitted for invalid or remote URLs. */ }
     return fetch(url, {
       method: 'GET',
-      credentials: 'omit',
+      credentials: requestCredentials,
       cache: 'no-store',
       signal: controller.signal,
       headers: { Accept: 'application/json, text/plain;q=0.9, */*;q=0.8' }
@@ -1276,7 +1281,7 @@
     }
     return requestOnce(url, outerSignal).catch(function (error) {
       if (!error || error.cancelled) throw error;
-      if (!error.cors || location.protocol !== 'http:') throw error;
+      if (!error.cors || (location.protocol !== 'http:' && location.protocol !== 'https:')) throw error;
       return requestOnce(location.origin + '/cms-proxy?url=' + encodeURIComponent(url), outerSignal);
     });
   }
@@ -4347,8 +4352,13 @@
   }
 
   function init() {
-    startStartupSplash();
-    applyInitialData();
+    if (webDeployment) {
+      var splash = $('#startup-splash');
+      if (splash) splash.hidden = true;
+    } else {
+      startStartupSplash();
+      applyInitialData();
+    }
     elements = {
       list: $('#source-list'),
       empty: $('#empty-state'),

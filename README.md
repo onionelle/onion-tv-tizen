@@ -8,6 +8,7 @@ Samsung Tizen 6.0 电视端影视应用的开发文档入口。目标设备为 `
 
 - [架构与开发方案](docs/architecture-and-plan.md)：目标、模块划分、MyDouyin 兼容边界、开发阶段和验收标准。
 - [电视打包与安装](docs/tv-deployment.md)：恢复本机签名脚本、生成 WGT、通过 SDB 安装并核对文件。
+- [网页端部署](docs/web-deployment.md)：用 Docker Compose 部署 HTTPS 网页版；片源和观看记录保存在浏览器。
 - [Samsung QN85A / Tizen 6.0 Root 公开资料](docs/root-research-qn85a-tizen6.md)：公开仓库与案例整理；该机型资料不代表项目目标电视已验证兼容。
 - [tools 工具使用说明](tools/README.md)：启动桌面预览和电视转发、导出本地数据、打包应用。
 

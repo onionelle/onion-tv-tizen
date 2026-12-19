@@ -1,0 +1,30 @@
+services:
+  app:
+    build:
+      context: ../..
+      dockerfile: deploy/web/Dockerfile
+    environment:
+      BIND: 0.0.0.0
+      PORT: 8766
+    restart: unless-stopped
+    expose:
+      - "8766"
+
+  caddy:
+    image: caddy:2-alpine
+    env_file: .env
+    depends_on:
+      - app
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  caddy_data:
+  caddy_config:

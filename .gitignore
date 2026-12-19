@@ -15,6 +15,7 @@
 
 # Downloaded/exported personal backups
 /mytv-local-data*.json
+/deploy/web/.env
 
 # Python cache and generated packages
 __pycache__/

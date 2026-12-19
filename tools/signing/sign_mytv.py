@@ -91,7 +91,8 @@ def main():
     os.environ["MYTV_DIST_PW"] = password("distributor.pwd")
     payloads = [(name, (ROOT / name).read_bytes()) for name in FILES]
     splash = ROOT / "assets/heart-bg.jpg"
-    if splash.is_file():
+    omit_private_splash = os.environ.get("MYTV_OMIT_PRIVATE_SPLASH") == "1"
+    if splash.is_file() and not omit_private_splash:
         payloads.append(("assets/heart-bg.jpg", splash.read_bytes()))
     author_key = STAGE / "author.pem"
     dist_key = STAGE / "distributor.pem"

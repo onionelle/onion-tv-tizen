@@ -21,6 +21,8 @@ wc -c /tmp/MyTV.wgt
 
 打包需要 OpenSSL，以及带 `lxml` 的 `/usr/bin/python3`。打包脚本会读取本地签名材料，不会显示密码。
 
+公开发布的 WGT 若要排除本地私人背景图，运行 `MYTV_OMIT_PRIVATE_SPLASH=1 bash tools/pack_mytv.sh`。
+
 初始数据在 `src/initial-data.js`。首次启动时，应用会导入其中的设置、片源、观看历史和续播记录，并覆盖电视上已有的 `mytv.*` 数据。同一种子版本只导入一次；更新数据时要更新种子版本。当前种子版本为 `onion-user-data-2026-12-19-v4`，包含 11 个片源、15 条观看历史和 5 条续播记录。
 
 ## 安装并启动

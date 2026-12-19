@@ -58,6 +58,8 @@ bash tools/pack_mytv.sh
 
 个人开屏背景可保存在 `assets/heart-bg.jpg`。它被 `.gitignore` 排除，但本地打包仍会自动装入；公开仓库克隆没有这张图时，安装包会使用 CSS 纯色背景。
 
+发布可公开下载的 WGT 时，如需确保不带本地私人背景图，运行 `MYTV_OMIT_PRIVATE_SPLASH=1 bash tools/pack_mytv.sh`。该包仍会使用本机签名材料签名。
+
 ## 文件速查
 
 | 文件 | 用途 |

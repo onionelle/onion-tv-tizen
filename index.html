@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1920, user-scalable=no">
+  <meta name="theme-color" content="#f4f5f8">
+  <title>洋葱影院</title>
+  <link rel="stylesheet" href="src/styles.css">
+  <script src="$WEBAPIS/webapis/webapis.js"></script>
+  <script src="src/initial-data.js" defer></script>
+  <script src="src/cms.js" defer></script>
+  <script src="src/app.js" defer></script>
+</head>
+<body>
+  <section id="startup-splash" class="startup-splash" aria-label="洋葱影院欢迎页">
+    <div class="startup-shade" aria-hidden="true"></div>
+    <div class="startup-copy-layout" aria-label="汇聚全球影视资源，涵盖电影、剧集、动漫、综艺与短剧；打开洋葱影院，与家人共享轻松惬意的观影时光。">
+      <p class="startup-copy-global">汇聚全球<br><strong>影视资源</strong></p>
+      <p class="startup-copy-types">涵盖电影、剧集</p>
+      <p class="startup-copy-variety">动漫、综艺与短剧</p>
+      <p class="startup-copy-family">与家人共享</p>
+      <div class="startup-bottom-brand">
+        <div class="startup-mark">OTV</div>
+        <h1>洋葱影院</h1>
+      </div>
+      <p class="startup-tagline">轻松惬意的观影时光</p>
+    </div>
+    <div class="startup-footer">
+      <span id="startup-countdown" class="startup-countdown">10 秒后进入</span>
+      <span class="startup-skip">按任意键立即进入</span>
+    </div>
+    <div class="startup-progress" aria-hidden="true"><div id="startup-progress-fill" class="startup-progress-fill"></div></div>
+  </section>
+  <div id="tv-canvas">
+  <div class="app-shell">
+    <main class="main-content">
+      <section id="view-sources" class="view">
+      <header class="page-heading">
+        <div class="heading-copy">
+          <h1>片源管理</h1>
+          <p id="source-summary">还没有订阅。添加你自己的 TVBox / CMS 订阅。</p>
+        </div>
+        <button class="primary-button" id="open-add" data-focusable data-zone="page" type="button">添加片源</button>
+      </header>
+
+      <section class="source-panel" aria-labelledby="page-title">
+        <h2 id="page-title" class="visually-hidden">我的片源</h2>
+        <div id="source-list" class="source-list" role="list" aria-live="polite"></div>
+        <div id="empty-state" class="empty-state">
+          <h3>还没有添加片源</h3>
+          <p>导入 TVBox 订阅配置，开始整理你的影视来源。</p>
+          <button class="secondary-button" id="empty-add" data-focusable data-zone="page" type="button">添加片源</button>
+        </div>
+      </section>
+      </section>
+
+      <section id="view-library" class="view" hidden>
+        <header class="home-bar">
+          <div class="home-brand">
+            <div class="home-mark" aria-hidden="true">OTV</div>
+            <div class="home-name">洋葱影院</div>
+            <button id="source-switch" class="source-switch" data-focusable type="button">
+              <span id="source-switch-name">片源</span>
+              <span id="source-switch-count" class="source-switch-count" hidden></span>
+              <svg class="button-icon source-switch-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+          </div>
+          <div id="library-search-row" class="home-search">
+            <button id="library-search" class="search-display is-placeholder" data-focusable type="button">搜索全站影视</button>
+            <form id="library-search-form" class="inline-search-form" hidden>
+              <input id="library-search-input" data-focusable type="search" maxlength="40" autocomplete="off" placeholder="输入片名" aria-label="搜索全站影视">
+            </form>
+            <button id="library-search-submit" data-focusable class="search-icon-button" type="button" aria-label="搜索">
+              <svg class="button-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.8 18.2a7.4 7.4 0 1 0 0-14.8 7.4 7.4 0 0 0 0 14.8zM16.2 16.2 21 21"/></svg>
+            </button>
+          </div>
+          <div class="home-tools">
+            <button id="open-history" class="home-tool" data-focusable type="button">
+              <svg class="button-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9M12 7v5l3 2M21 3v5h-5"/></svg>
+              <span>观看历史</span>
+            </button>
+            <button id="open-sources" class="home-tool" data-focusable type="button">
+              <svg class="button-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v5H4zM4 14h16v5H4zM8 7.5h.01M8 16.5h.01"/></svg>
+              <span>片源管理</span>
+            </button>
+            <button id="toggle-theme" class="home-tool icon-action" data-focusable type="button" aria-label="切换到夜晚外观">
+              <svg id="theme-icon-night" class="button-icon theme-toggle-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.2A8.5 8.5 0 0 1 8.8 3.8 8.7 8.7 0 1 0 20.2 15.2Z"/></svg>
+              <svg id="theme-icon-day" class="button-icon theme-toggle-icon" viewBox="0 0 24 24" aria-hidden="true" hidden><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+            </button>
+            <button id="open-settings" class="home-tool" data-focusable type="button">
+              <svg class="button-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16M9 6v0M15 12v0M7 18v0"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="7" cy="18" r="2"/></svg>
+              <span>设置</span>
+            </button>
+          </div>
+        </header>
+        <p id="library-summary" class="visually-hidden">正在读取分类。</p>
+        <div id="category-row" class="chip-row"></div>
+        <div id="library-list" class="poster-grid" role="list"></div>
+        <div id="library-pager" class="pager-row"></div>
+      </section>
+
+      <section id="view-detail" class="view" hidden></section>
+
+      <section id="view-history" class="view" hidden>
+        <header class="page-heading">
+          <div class="heading-copy">
+            <h1>观看历史</h1>
+            <p id="history-summary">最多保存 50 部</p>
+          </div>
+          <button id="clear-history" class="danger-button icon-action" data-focusable type="button">
+            <svg class="button-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6m4-6v6M6 7l1 14h10l1-14M9 7V4h6v3"/></svg>
+            <span>清空全部</span>
+          </button>
+        </header>
+        <div id="history-list" class="history-list" role="list"></div>
+      </section>
+
+      <section id="view-settings" class="view" hidden>
+        <header class="page-heading">
+          <div class="heading-copy">
+            <h1>设置</h1>
+            <p>管理转发服务、片源缓存和观看历史设置</p>
+          </div>
+        </header>
+        <div class="settings-content">
+          <section class="settings-card theme-settings-card">
+            <div class="settings-card-copy">
+              <h2>外观主题</h2>
+              <p>选择适合当前环境的屏幕主题。</p>
+            </div>
+            <div class="theme-options" role="group" aria-label="选择外观主题">
+              <button class="theme-option" data-theme-choice="day" data-focusable type="button" aria-pressed="true">
+                <svg class="button-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+                <span>白天</span>
+              </button>
+              <button class="theme-option" data-theme-choice="night" data-focusable type="button" aria-pressed="false">
+                <svg class="button-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.2A8.5 8.5 0 0 1 8.8 3.8 8.7 8.7 0 1 0 20.2 15.2Z"/></svg>
+                <span>夜晚</span>
+              </button>
+            </div>
+          </section>
+          <section class="settings-card settings-proxy-card">
+            <div class="settings-card-copy">
+              <h2>转发服务</h2>
+              <p>管理可供片源使用的转发服务器。每个片源可单独选择直连或转发。</p>
+            </div>
+            <div class="proxy-current-row">
+              <div class="proxy-current-copy">
+                <span class="field-label">当前服务器</span>
+                <span id="current-proxy-address" class="proxy-current-address">默认转发服务器 · http://192.168.1.100:8765</span>
+              </div>
+              <div class="proxy-actions">
+                <button id="test-proxy-server" class="secondary-button icon-action" data-focusable type="button">
+                  <svg class="button-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9M12 7v5l3 2M21 3v5h-5"/></svg>
+                  <span>测试连接</span>
+                </button>
+                <button id="manage-proxy-servers" class="secondary-button" data-focusable type="button">管理服务器</button>
+              </div>
+            </div>
+            <p id="proxy-status" class="proxy-status" aria-live="polite">尚未测试连接</p>
+          </section>
+          <section class="settings-card">
+            <div class="settings-card-copy">
+              <h2>片源数据</h2>
+              <p>清除本次运行期间已加载的影片缓存。</p>
+            </div>
+            <button id="clear-library-cache" class="secondary-button icon-action" data-focusable type="button">
+              <svg class="button-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6m4-6v6M6 7l1 14h10l1-14M9 7V4h6v3"/></svg>
+              <span>清除缓存数据</span>
+            </button>
+          </section>
+          <section class="settings-card settings-history-card">
+            <div class="encrypted-heading-row">
+              <div class="settings-card-copy">
+                <h2>加密版块</h2>
+                <p>设置需要密码才能进入的版块。</p>
+              </div>
+              <div class="encrypted-visibility-control">
+                <button id="encrypted-types-visibility" class="setting-switch" data-focusable type="button" role="switch" aria-checked="true" aria-label="首页显示加密版块">
+                  <span class="setting-switch-track"><span class="setting-switch-knob"></span></span>
+                </button>
+                <span id="encrypted-types-visibility-label" class="encrypted-visibility-label">显示</span>
+              </div>
+            </div>
+            <label class="field-label" for="encrypted-types">加密版块名称</label>
+            <div class="settings-input-row">
+              <textarea id="encrypted-types" data-focusable rows="4" spellcheck="false" placeholder="每行填写一个版块名称"></textarea>
+              <div class="settings-input-footer">
+                <p class="field-note">多个版块名可用顿号或逗号分隔。保存前需要验证密码；加密版块不会写入观看历史。</p>
+                <button id="save-encrypted-types" class="primary-button" data-focusable type="button">保存</button>
+              </div>
+            </div>
+          </section>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <section id="view-player" class="player-view" tabindex="-1" hidden>
+    <div id="player-wall-clock" class="player-wall-clock" role="timer" aria-label="当前时间"></div>
+    <video id="player-video" playsinline></video>
+    <div id="player-center" class="player-center" hidden>
+      <div id="player-spinner" class="player-spinner" hidden></div>
+      <p id="player-status"><span id="player-status-primary"></span><span id="player-status-detail"></span></p>
+    </div>
+    <div id="player-paused" class="player-paused" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6L19.2 12z"/></svg>
+    </div>
+    <div id="player-controls" class="player-controls" hidden>
+      <div class="player-heading">
+        <h2 id="player-title"></h2>
+        <p id="player-episode"></p>
+        <p id="player-time" class="player-time">00:00 / --:--</p>
+      </div>
+      <div class="player-transport">
+        <button type="button" id="player-toggle" class="player-toggle" tabindex="-1" aria-label="播放">
+          <svg id="player-icon-play" class="player-icon player-icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6L19.2 12z"/></svg>
+          <svg id="player-icon-pause" class="player-icon player-icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.5h4.2v15H6zM13.8 4.5H18v15h-4.2z"/></svg>
+        </button>
+        <div id="player-progress" class="player-progress" tabindex="-1" role="slider" aria-label="播放进度">
+          <div class="player-progress-track">
+            <div id="player-progress-fill" class="player-progress-fill"></div>
+          </div>
+        </div>
+        <div class="player-episodes-control">
+          <button type="button" id="open-player-episodes" class="player-episodes-button" data-focusable aria-label="选集" title="选集">
+            <svg class="button-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h13M8 12h13M8 19h13M3 5h.01M3 12h.01M3 19h.01"/></svg>
+            <span>选集</span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div id="player-next-episode" class="player-next-episode" role="status" aria-live="assertive" hidden>
+      <p class="player-next-kicker">即将播放下一集</p>
+      <h2 id="player-next-title"></h2>
+      <p class="player-next-countdown"><span id="player-next-seconds">5</span> 秒后自动播放</p>
+      <div class="player-next-actions">
+        <button id="cancel-next-episode" class="secondary-button" data-focusable type="button">取消连播</button>
+        <button id="play-next-episode" class="primary-button" data-focusable type="button">立即播放</button>
+      </div>
+    </div>
+    <div id="player-episode-picker" class="player-episode-picker" role="dialog" aria-modal="true" aria-labelledby="player-episode-picker-title" hidden>
+      <div class="player-episode-heading">
+        <div>
+          <h2 id="player-episode-picker-title"></h2>
+        </div>
+        <button id="close-player-episodes" class="secondary-button" data-focusable type="button">返回播放</button>
+      </div>
+      <div class="player-line-select-row">
+        <span class="player-line-label">影片线路</span>
+        <div id="player-line-list" class="player-line-list" aria-label="播放线路"></div>
+      </div>
+      <div id="player-episode-list" class="player-episode-list"></div>
+    </div>
+  </section>
+
+  <div class="modal-backdrop" id="source-modal" hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-header">
+        <h2 id="modal-title">添加片源</h2>
+      </div>
+      <div class="modal-tabs" role="tablist" aria-label="导入方式">
+        <button class="modal-tab active" id="tab-url" data-focusable data-zone="modal" data-tab="url" role="tab" aria-selected="true" type="button">订阅链接</button>
+        <button class="modal-tab" id="tab-json" data-focusable data-zone="modal" data-tab="json" role="tab" aria-selected="false" type="button">粘贴 JSON</button>
+      </div>
+      <form id="source-form" novalidate>
+        <div class="form-fields" id="url-fields">
+          <label class="field-label" for="source-url">订阅地址</label>
+          <input id="source-url" data-focusable data-zone="modal" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://example.com/tvbox.json">
+          <div class="field-note">需要电视可以访问的 HTTP(S) 地址。若因跨域或证书读不到，可以改用粘贴 JSON。</div>
+          <label class="field-label optional-label" for="source-name">显示名称 <span>选填</span></label>
+          <input id="source-name" data-focusable data-zone="modal" type="text" maxlength="60" autocomplete="off" placeholder="留空时使用配置名称或网址域名">
+        </div>
+        <div class="form-fields" id="json-fields" hidden>
+          <label class="field-label" for="source-json">TVBox 配置 JSON</label>
+          <textarea id="source-json" data-focusable data-zone="modal" spellcheck="false" placeholder="粘贴包含 sites 列表的 TVBox JSON 配置"></textarea>
+          <div class="field-note">遥控器不适合粘贴长文本。配置需要包含 sites 数组。</div>
+          <label class="field-label optional-label" for="json-source-name">显示名称 <span>选填</span></label>
+          <input id="json-source-name" data-focusable data-zone="modal" type="text" maxlength="60" autocomplete="off" placeholder="例如：我的影视订阅">
+        </div>
+        <div id="form-message" class="form-message" role="status" aria-live="polite" hidden></div>
+        <div class="modal-actions">
+          <button class="secondary-button" id="cancel-add" data-focusable data-zone="modal" type="button">取消</button>
+          <button class="primary-button" id="submit-source" data-focusable data-zone="modal" type="submit"><span id="submit-label">读取并添加</span></button>
+        </div>
+      </form>
+      <div class="privacy-note">订阅信息保存在本机，不会上传到其他服务器。</div>
+    </section>
+  </div>
+
+  <div class="confirm-backdrop" id="delete-modal" hidden>
+    <section class="confirm-dialog" role="dialog" aria-modal="true" aria-labelledby="delete-title">
+      <h2 id="delete-title">删除这个片源？</h2>
+      <p id="delete-description">订阅配置将从这台电视移除。</p>
+      <div class="confirm-actions">
+        <button class="secondary-button" id="keep-source" data-focusable data-zone="delete" type="button">保留</button>
+        <button class="danger-button" id="confirm-delete" data-focusable data-zone="delete" type="button">删除片源</button>
+      </div>
+    </section>
+  </div>
+
+  <div class="confirm-backdrop" id="adult-modal" hidden>
+    <section class="confirm-dialog adult-dialog" role="dialog" aria-modal="true" aria-labelledby="adult-title">
+      <h2 id="adult-title">请输入密码</h2>
+      <p id="adult-display" class="adult-display">请输入密码</p>
+      <p id="adult-message" class="form-message error" hidden>密码不正确</p>
+      <div id="adult-pad" class="adult-pad">
+        <button class="adult-key" data-focusable data-digit="1" type="button">1</button>
+        <button class="adult-key" data-focusable data-digit="2" type="button">2</button>
+        <button class="adult-key" data-focusable data-digit="3" type="button">3</button>
+        <button class="adult-key" data-focusable data-digit="4" type="button">4</button>
+        <button class="adult-key" data-focusable data-digit="5" type="button">5</button>
+        <button class="adult-key" data-focusable data-digit="6" type="button">6</button>
+        <button class="adult-key" data-focusable data-digit="7" type="button">7</button>
+        <button class="adult-key" data-focusable data-digit="8" type="button">8</button>
+        <button class="adult-key" data-focusable data-digit="9" type="button">9</button>
+        <button class="adult-key" data-focusable data-digit="delete" type="button">删除</button>
+        <button class="adult-key" data-focusable data-digit="0" type="button">0</button>
+        <button class="adult-key" data-focusable data-digit="ok" type="button">确认</button>
+      </div>
+    </section>
+  </div>
+
+  <div class="confirm-backdrop" id="source-picker" hidden>
+    <section class="confirm-dialog source-picker-dialog" role="dialog" aria-modal="true" aria-labelledby="picker-title">
+      <div class="picker-heading">
+        <h2 id="picker-title">切换观看片源</h2>
+        <button id="refresh-source-counts" class="secondary-button icon-action" data-focusable type="button">
+          <svg class="button-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5M5.6 9a7 7 0 0 1 11.6-2L20 12M4 12l2.8 5a7 7 0 0 0 11.6-2"/></svg>
+          <span>检测片源</span>
+        </button>
+      </div>
+      <div id="source-picker-list" class="picker-list"></div>
+    </section>
+  </div>
+
+  <div class="confirm-backdrop" id="proxy-manager" hidden>
+    <section class="confirm-dialog proxy-manager-dialog" role="dialog" aria-modal="true" aria-labelledby="proxy-manager-title">
+      <h2 id="proxy-manager-title">管理转发服务器</h2>
+      <div id="proxy-server-list" class="proxy-server-list"></div>
+      <button id="add-proxy-server" class="primary-button icon-action" data-focusable type="button">
+        <svg class="button-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        <span>添加服务器</span>
+      </button>
+    </section>
+  </div>
+
+  <div class="confirm-backdrop" id="proxy-editor" hidden>
+    <section class="confirm-dialog proxy-editor-dialog" role="dialog" aria-modal="true" aria-labelledby="proxy-editor-title">
+      <h2 id="proxy-editor-title">添加转发服务器</h2>
+      <label class="field-label" for="proxy-server-name">服务器名称</label>
+      <input id="proxy-server-name" data-focusable type="text" maxlength="40" autocomplete="off" placeholder="例如：客厅电脑">
+      <label class="field-label" for="proxy-server-url">服务器地址</label>
+      <input id="proxy-server-url" data-focusable type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="http://192.168.1.100:8765">
+      <p id="proxy-editor-message" class="form-message error" hidden></p>
+      <div class="confirm-actions">
+        <button id="cancel-proxy-editor" class="secondary-button" data-focusable type="button">取消</button>
+        <button id="save-proxy-editor" class="primary-button" data-focusable type="button">保存</button>
+      </div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div id="screen-status" class="screen-status" hidden></div>
+  <p id="exit-hint" class="exit-hint" hidden>再按一次退出</p>
+  </div>
+</body>
+</html>

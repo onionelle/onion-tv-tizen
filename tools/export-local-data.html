@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>导出洋葱影院本地数据</title>
+  <style>
+    body { max-width: 720px; margin: 12vh auto; padding: 32px; color: #20212b; font: 20px/1.6 Arial, sans-serif; }
+    button { padding: 14px 24px; border: 0; border-radius: 12px; background: #ffd34d; color: #20212b; font: inherit; font-weight: 700; cursor: pointer; }
+    #status { color: #666; }
+  </style>
+</head>
+<body>
+  <h1>导出洋葱影院本地数据</h1>
+  <p>此页面只读取当前浏览器中洋葱影院保存的配置、设置、观看历史和续播记录，并下载为 JSON 文件；数据不会上传到网络。</p>
+  <button id="export-data" type="button">下载本地数据</button>
+  <p id="status" role="status"></p>
+  <script>
+    document.getElementById('export-data').addEventListener('click', function () {
+      var data = {};
+      Object.keys(localStorage).forEach(function (key) {
+        if (key.indexOf('mytv.') === 0) data[key] = localStorage.getItem(key);
+      });
+      var json = JSON.stringify({ version: 'onion-user-data-export-v1', data: data }, null, 2);
+      var blob = new Blob([json], { type: 'application/json' });
+      var url = URL.createObjectURL(blob);
+      var link = document.createElement('a');
+      link.href = url;
+      link.download = 'mytv-local-data.json';
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      document.getElementById('status').textContent = '已导出 ' + Object.keys(data).length + ' 项本地数据。请把下载的 JSON 文件发给我。';
+    });
+  </script>
+</body>
+</html>

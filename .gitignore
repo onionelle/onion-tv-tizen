@@ -1,0 +1,22 @@
+# macOS/editor output
+.DS_Store
+.vscode/
+
+# Personal splash photo; retained locally for local TV packages
+/assets/heart-bg.jpg
+
+# Tizen signing identity and certificate chain
+/tools/signing/*.p12
+/tools/signing/*.pwd
+/tools/signing/*.der
+/tools/signing/*.pem
+/tools/signing/*.key
+/tools/signing/*.crt
+
+# Downloaded/exported personal backups
+/mytv-local-data*.json
+
+# Python cache and generated packages
+__pycache__/
+*.py[cod]
+*.wgt
